@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sowilo · Informations légales et confidentialité</title>
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #0A0C14; color: #E6E0D4; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { color: #FFD27A; font-size: 28px; margin: 0 0 4px; }
+  h2 { color: #FFD27A; font-size: 20px; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid #2A2E3A; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+  nav a { padding: 6px 12px; border-radius: 99px; background: #1A1E2A; color: #FFD27A; text-decoration: none; font-size: 14px; }
+  a { color: #FFD27A; }
+  .maj { color: #8E8778; font-size: 14px; }
+  .encadre { padding: 14px 16px; border-radius: 12px; background: #1A1E2A; border: 1px solid #3A3220; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ᛋ Sowilo</h1>
+  <p class="maj">Informations légales, confidentialité et suppression du compte · mise à jour le <span id="maj"></span></p>
+  <nav id="nav"></nav>
+  <div id="textes"></div>
+  <h2 id="supprimer">🗑️ Supprimer ton compte et tes données</h2>
+  <div class="encadre" id="supprimer-texte"></div>
+</main>
+<script src="legal-textes.js?v=202612041323"></script>
+<script>
+  const ordre = ["confidentialite", "mentions", "cgu", "cgv", "sante", "securite", "licences"];
+  document.getElementById("maj").textContent = APROPOS_MAJ;
+  document.getElementById("nav").innerHTML = ordre.map((k) => `<a href="#${k}">${APROPOS[k][1]}</a>`).join("") + `<a href="#supprimer">Supprimer mon compte</a>`;
+  document.getElementById("textes").innerHTML = ordre.map((k) => `<h2 id="${k}">${APROPOS[k][0]} ${APROPOS[k][1]}</h2>${APROPOS[k][2]}`).join("");
+  document.getElementById("supprimer-texte").innerHTML = `
+    <p><b>Dans l'application</b> : Réglages › À propos › <b>Supprimer mes données et mon compte</b>. Tout est effacé tout de suite : sur le téléphone, et en ligne si tu avais activé la synchro (ta sauvegarde et ton e-mail de connexion).</p>
+    <p><b>Sans l'application</b> (téléphone perdu, appli désinstallée) : écris à ${legalContact()}, depuis l'e-mail de ton compte Sowilo, avec l'objet « Supprimer mon compte ». Ton compte et ta sauvegarde en ligne sont supprimés sous 30 jours au plus tard, et tu reçois une confirmation.</p>
+    <p><b>Ce qui est supprimé</b> : ta sauvegarde en ligne (personnage, quêtes, repas, séances, sommeil, notes, photo) et ton e-mail de connexion. <b>Rien n'est conservé.</b> Les données restées sur un téléphone s'effacent en désinstallant l'application.</p>
+    <p><b>Abonnement Pro</b> : supprimer le compte n'arrête pas un abonnement Google Play. Résilie-le dans Google Play › Paiements et abonnements.</p>`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
