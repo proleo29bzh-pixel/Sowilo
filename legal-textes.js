@@ -25,13 +25,13 @@ const APROPOS = {
   confidentialite: ["🔒", "Confidentialité (RGPD)", `
     <p><b>En bref : tes données restent sur ton téléphone.</b> Il n'y a ni publicité, ni pistage, ni revente de données.</p>
     <p><b>Responsable du traitement</b> : ${LEGAL.editeur} (contact : ${legalContact()}).</p>
-    <p><b>Ce qui est enregistré</b> : ton personnage, tes quêtes, ton poids, ta taille, tes repas, tes séances, ton sommeil, ton humeur, tes notes, tes dépenses, ton plan. Certaines sont des <b>données de santé</b>.</p>
+    <p><b>Ce qui est enregistré</b> : ton personnage, tes quêtes, ton poids, ta taille, tes repas, tes séances, ton sommeil, ton humeur, tes notes, tes dépenses et ton budget, ton plan, tes photos (aura, parcours) et, si tu lances une sortie GPS, le tracé de ton parcours (position du téléphone, seulement pendant la sortie). Certaines sont des <b>données de santé</b>.</p>
     <p><b>Pourquoi et sur quelle base</b> : uniquement pour faire marcher l'application (calculer ton plan, tes quêtes, ta progression). Les données de santé sont traitées avec <b>ton accord explicite</b>, donné au premier lancement (article 9 du RGPD). Tu peux le retirer à tout moment en supprimant tes données.</p>
     <p><b>Où</b> : tout est stocké <b>dans ton téléphone</b> (stockage du navigateur ou de l'application). Rien ne part en ligne, sauf si tu actives la synchro.</p>
     <p><b>Ta photo</b> : le détourage de l'aura se fait <b>dans le téléphone</b>. La photo n'est envoyée nulle part, sauf avec la synchro (elle est alors sauvegardée avec ta progression).</p>
     <p><b>La synchro (facultative)</b> : avec ton e-mail, une copie de ta progression est gardée chez Supabase${LEGAL.regionDonnees ? ` (${LEGAL.regionDonnees})` : ""}, transmise de façon chiffrée. <b>Seul ton compte peut la lire.</b> Ton e-mail sert uniquement à te connecter, jamais à de la publicité.</p>
     <p><b>Durée</b> : sur le téléphone, jusqu'à ce que tu supprimes tes données ou l'application. En ligne, jusqu'à ce que tu supprimes ton compte (bouton ci-dessous, ou sur demande).</p>
-    <p><b>Qui d'autre y a accès</b> : personne. Sous-traitants techniques : Supabase (synchro), Google Play (paiement de l'abonnement, si tu en prends un : Google ne reçoit pas tes données de jeu). Services consultés à la demande, qui ne voient que l'adresse IP technique : Open Food Facts (recherche d'aliments), Open Library (livres), OpenStreetMap (carte), jsDelivr (outils de découpe de photo et de lecture de capture), Google Fonts (polices).</p>
+    <p><b>Qui d'autre y a accès</b> : personne. Sous-traitants techniques : Supabase (synchro), Google Play (paiement de l'abonnement, si tu en prends un : Google ne reçoit pas tes données de jeu). Services consultés à la demande, qui ne voient que l'adresse IP technique : Open Food Facts (recherche d'aliments), Open Library (livres), OpenStreetMap (carte), jsDelivr (outils de découpe de photo et de lecture de capture). Les polices d'écriture sont dans l'application : aucun appel à Google Fonts.</p>
     <p><b>Tes droits</b> : accès, correction, export (Réglages › Sauvegarder), effacement (bouton « Supprimer mes données et mon compte »), retrait du consentement. Pour toute demande : ${legalContact()}. Tu peux aussi faire une réclamation auprès de la <b>CNIL</b> (cnil.fr).</p>
     <p><b>Âge</b> : Sowilo est réservé aux personnes de ${LEGAL.age} ans et plus.</p>`],
   cgu: ["📜", "Conditions d'utilisation", `
@@ -70,7 +70,7 @@ const APROPOS = {
     <p><b>Open Food Facts</b> (recherche d'aliments) : base de données sous licence ODbL, © les contributeurs d'Open Food Facts.</p>
     <p><b>Open Library</b> (recherche de livres) : Internet Archive.</p>
     <p><b>Photos de recettes</b> : Pixabay (licence Pixabay, usage libre).</p>
-    <p><b>Polices</b> Space Grotesk et Manrope : licence SIL Open Font.</p>
+    <p><b>Polices</b> Space Grotesk et Manrope : licence SIL Open Font 1.1, incluses dans l'application.</p>
     <p><b>Illustrations</b> (héros, compagnons, quêtes) : créées pour Sowilo avec des outils d'IA (Canva, Google Gemini).</p>
     <p><b>Runes</b> : alphabet runique ancien (domaine public).</p>`],
 };
