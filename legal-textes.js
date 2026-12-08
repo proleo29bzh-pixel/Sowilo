@@ -7,7 +7,7 @@ const LEGAL = {
   editeur: "Léo Lucas",        // nom légal de l'entrepreneur
   siret: "",                   // ex. « 123 456 789 00012 » — vide = immatriculation en cours
   adresse: "",                 // adresse de l'entreprise (ou de la domiciliation)
-  email: "",                   // e-mail de contact dédié (ex. contact@sowilo.app)
+  email: "app.sowilo@gmail.com",                   // e-mail de contact dédié (ex. contact@sowilo.app)
   mediateur: "",               // nom + site du médiateur de la consommation (obligatoire avant de vendre)
   regionDonnees: "",           // région du projet Supabase (ex. « Francfort, Allemagne »)
   age: 16,
