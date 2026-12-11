@@ -11,6 +11,7 @@ const LEGAL = {
   mediateur: "",               // nom + site du médiateur de la consommation (obligatoire avant de vendre)
   regionDonnees: "",           // région du projet Supabase (ex. « Francfort, Allemagne »)
   age: 16,
+  ia: false,                   // passe à true le jour où Sowilo IA est ouverte aux joueurs
 };
 const APROPOS_MAJ = "4 décembre 2026";
 const legalContact = () => (LEGAL.email ? `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>` : "Léo (par le moyen qui t'a donné ton code d'accès)");
@@ -30,8 +31,9 @@ const APROPOS = {
     <p><b>Où</b> : tout est stocké <b>dans ton téléphone</b> (stockage du navigateur ou de l'application). Rien ne part en ligne, sauf si tu actives la synchro.</p>
     <p><b>Ta photo</b> : le détourage de l'aura se fait <b>dans le téléphone</b>. La photo n'est envoyée nulle part, sauf avec la synchro (elle est alors sauvegardée avec ta progression).</p>
     <p><b>La synchro (facultative)</b> : avec ton e-mail, une copie de ta progression est gardée chez Supabase${LEGAL.regionDonnees ? ` (${LEGAL.regionDonnees})` : ""}, transmise de façon chiffrée. <b>Seul ton compte peut la lire.</b> Ton e-mail sert uniquement à te connecter, jamais à de la publicité.</p>
+${LEGAL.ia ? `<p><b>Sowilo IA (facultative)</b> : si tu poses une question à Sowilo IA, ta question (et ta photo si tu en envoies une), ton pilier et ton objectif sont envoyés, de façon chiffrée, à <b>Anthropic</b>, l'entreprise qui fait fonctionner l'IA (sous-traitant). Rien d'autre : ni ton nom, ni ton e-mail. Ces données <b>ne servent pas à entraîner</b> l'IA. Les photos servent seulement à reconnaître le plat ou les aliments et ne sont pas gardées par Sowilo. Base : ton accord, demandé avant le premier envoi ; tu peux le retirer à tout moment. Les réponses sont produites par une IA : elles peuvent se tromper et ne remplacent pas un avis médical. Si tu signales une réponse, ta question, la réponse et ton message sont gardés pour corriger l'IA, sans ton nom.</p>` : ""}
     <p><b>Durée</b> : sur le téléphone, jusqu'à ce que tu supprimes tes données ou l'application. En ligne, jusqu'à ce que tu supprimes ton compte (bouton ci-dessous, ou sur demande).</p>
-    <p><b>Qui d'autre y a accès</b> : personne. Sous-traitants techniques : Supabase (synchro), Google Play (paiement de l'abonnement, si tu en prends un : Google ne reçoit pas tes données de jeu). Services consultés à la demande, qui ne voient que l'adresse IP technique : Open Food Facts (recherche d'aliments), Open Library (livres), OpenStreetMap (carte), jsDelivr (outils de découpe de photo et de lecture de capture). Les polices d'écriture sont dans l'application : aucun appel à Google Fonts.</p>
+    <p><b>Qui d'autre y a accès</b> : personne. Sous-traitants techniques : Supabase (synchro), ${LEGAL.ia ? "Anthropic (Sowilo IA), " : ""}Google Play (paiement de l'abonnement, si tu en prends un : Google ne reçoit pas tes données de jeu). Services consultés à la demande, qui ne voient que l'adresse IP technique : Open Food Facts (recherche d'aliments), Open Library (livres), OpenStreetMap (carte), jsDelivr (outils de découpe de photo et de lecture de capture). Les polices d'écriture sont dans l'application : aucun appel à Google Fonts.</p>
     <p><b>Tes droits</b> : accès, correction, export (Réglages › Sauvegarder), effacement (bouton « Supprimer mes données et mon compte »), retrait du consentement. Pour toute demande : ${legalContact()}. Tu peux aussi faire une réclamation auprès de la <b>CNIL</b> (cnil.fr).</p>
     <p><b>Âge</b> : Sowilo est réservé aux personnes de ${LEGAL.age} ans et plus.</p>`],
   cgu: ["📜", "Conditions d'utilisation", `
