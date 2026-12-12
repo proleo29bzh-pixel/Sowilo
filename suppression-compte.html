@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sowilo · Supprimer ton compte et tes données</title>
+<style>
+  body { margin: 0; background: #0A0C14; color: #E6E0D4; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { color: #FFD27A; font-size: 27px; margin: 0 0 6px; }
+  h2 { color: #FFD27A; font-size: 19px; margin: 30px 0 8px; }
+  a { color: #FFD27A; }
+  .sous { color: #8E8778; font-size: 14px; margin: 0 0 22px; }
+  .carte { padding: 16px 18px; border-radius: 14px; background: #1A1E2A; border: 1px solid #3A3220; margin: 12px 0; }
+  ol { padding-left: 22px; } li { margin: 4px 0; }
+  .bouton { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 99px; background: #FFD27A; color: #0A0C14; font-weight: 700; text-decoration: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; } td { padding: 8px 6px; border-top: 1px solid #2A2E3A; vertical-align: top; } td:first-child { color: #FFD27A; width: 38%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ᛋ Supprimer ton compte Sowilo</h1>
+  <p class="sous">Application <b>Sowilo</b>, publiée sur Google Play par <b id="dev"></b> · mise à jour le <span id="maj"></span></p>
+
+  <div class="carte">
+    <h2 style="margin-top:0">1. Depuis l'application (le plus rapide)</h2>
+    <ol>
+      <li>Ouvre Sowilo, puis <b>Réglages</b>.</li>
+      <li>Dans <b>Mon compte</b>, touche <b>Supprimer définitivement mon compte</b>.</li>
+      <li>Écris <b>SUPPRIMER</b> pour confirmer.</li>
+    </ol>
+    <p>Tout est effacé <b>tout de suite</b> : sur le téléphone, et en ligne si la synchro était activée.</p>
+  </div>
+
+  <div class="carte">
+    <h2 style="margin-top:0">2. Sans l'application (téléphone perdu, appli désinstallée)</h2>
+    <p>Envoie un e-mail <b>depuis l'adresse de ton compte Sowilo</b>, avec l'objet « Supprimer mon compte ». Pas besoin d'expliquer pourquoi.</p>
+    <a class="bouton" id="mail" href="#">Demander la suppression par e-mail</a>
+    <p>Ton compte et ta sauvegarde en ligne sont supprimés <b>sous 30 jours au plus tard</b> (en pratique, quelques jours), et tu reçois une confirmation.</p>
+  </div>
+
+  <h2>Ce qui est supprimé, ce qui est gardé</h2>
+  <table>
+    <tr><td>Supprimé</td><td>Ta sauvegarde en ligne (personnage, quêtes, repas, séances, sommeil, humeur, notes, photos, tracés) et ton e-mail de connexion.</td></tr>
+    <tr><td>Sur le téléphone</td><td>Effacé par le bouton de l'appli, ou en désinstallant l'application.</td></tr>
+    <tr><td>Gardé</td><td>Rien chez Sowilo. Seule exception, si tu as acheté une offre : la preuve d'achat (date, offre, numéro de commande Google, sans tes données de jeu) peut être gardée <b>jusqu'à 10 ans</b>, car la loi oblige à conserver les justificatifs de vente.</td></tr>
+  </table>
+
+  <h2>Et mon abonnement ?</h2>
+  <p>Supprimer ton compte <b>n'arrête pas</b> un abonnement Google Play. Résilie-le d'abord dans <b>Google Play › Paiements et abonnements › Abonnements</b>, ou sur <a href="https://play.google.com/store/account/subscriptions">play.google.com/store/account/subscriptions</a>.</p>
+
+  <p class="sous" style="margin-top:30px">Toutes les infos sur tes données : <a href="legal.html#confidentialite">politique de confidentialité</a>.</p>
+</main>
+<script src="legal-textes.js?v=202612121455"></script>
+<script>
+  document.getElementById("dev").textContent = LEGAL.developpeur || LEGAL.editeur;
+  document.getElementById("maj").textContent = APROPOS_MAJ;
+  const sujet = encodeURIComponent("Supprimer mon compte");
+  const corps = encodeURIComponent("Bonjour,\n\nJe demande la suppression de mon compte Sowilo et de toutes mes données.\nE-mail du compte : (celui depuis lequel j'écris)\n\nMerci.");
+  document.getElementById("mail").href = `mailto:${LEGAL.email}?subject=${sujet}&body=${corps}`;
+</script>
+</body>
+</html>
