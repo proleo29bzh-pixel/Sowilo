@@ -11,7 +11,7 @@ const LEGAL = {
   mediateur: "",               // nom + site du médiateur de la consommation (obligatoire avant de vendre)
   regionDonnees: "",           // région du projet Supabase (ex. « Francfort, Allemagne »)
   age: 16,
-  ia: false,                   // passe à true le jour où Sowilo IA est ouverte aux joueurs
+  ia: true,                    // passe à true le jour où Sowilo IA est ouverte aux joueurs
   ventes: false,               // passe à true le jour où le vrai paiement Google Play est ouvert (version Play Store)
   developpeur: "Play Sowilo",  // nom du développeur affiché sur le Play Store (à confirmer)
   site: "https://playsowilo.app",
